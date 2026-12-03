@@ -1,0 +1,106 @@
+Esercizio 2: esercizio svolto su Scanner
+L'utilizzo di scanner puo' essere un po' ostico. Se avete difficolta' potete studiare il seguente esercizio svolto. Chi si sentisse sicuro abbastanza puo' ovviamente svolgerlo autonomamente e poi verificare la propria soluzione o passare agli esercizi successivi.
+
+ 
+Argomento: lettura da file, utilizzo di Scanner per lettura da file e tokenizzazione di stringhe
+ 
+Scrivere una classe eseguibile WordCount che conti righe e parole di un file di testo.
+ 
+Trovate l'esercizio svolto direttamente nella sezione del laboratorio.
+Esercizio 3
+Argomento: algoritmi di ordinamento
+
+Arricchire la classe IntArrayList introdotta nel laboratorio precedente con gli algoritmi di ordinamento visti (selection sort, mergesort e insertionsort) per gli interi. Questi algoritmi bisogna conoscerli "a memoria". Attenzione che questo non significa ricordarsi ogni riga di codice a memoria, ma ricordarsi come questi algoritmi funzionano ed essere capaci di implementarli da zero. Infatti questi algoritmi usano array, cicli e/o ricorsione: tutti concetti che ora dovreste essere in grado di padroneggiare in modo autonomo. Se non vi ricordate gli algoritmi, ripassateli prima e poi provate a implementarli. 
+
+Esercizio 4
+Argomento: analisi sperimentale degli algoritmi 
+
+Implementare una classe SortingTester che acquisisca in ingresso un parametro n (come args[0]) e:
+
+costruisca un array A di numeri interi random da 1 a 100 di lunghezza n utilizzando la classe Random
+Crei un IntArrayList con gli elementi dell'array A e lo ordini con il metodo selectionSort; se  n<=20 verifichi che l'ordinamento sia corretto stampando prima l'array originale e, dopo l'ordinamento l'array ordinato
+Ripetere l'operazione per il mergesort e l'insertionsort.
+stampare in output i tempi di esecuzione di ciascun algoritmo attraverso l’utilizzo del metodo System.currentTimeMillis() chiamato subito prima e subito dopo la chiamata di ciascun metodo di ordinamento
+Eseguire il programma per valori di n da 1000 a 10000 (con passo 1000) e da 10000 a 100000 (con passo 10000) e osservare l’andamento dei risultati
+modificare il codice in modo che l’array di lunghezza n non sia generato casualmente ma sia ordinato in ordine crescente con gli interi da 0 a n-1. Eseguire il programma  con n che varia  da 10000 a 100000 (con passo 10000) e osservare l’andamento dei risultati
+modificare il codice in modo che l’array di lunghezza n non sia generato casualmente ma sia ordinato in ordine decrescente con gli interi da n-1 a 0. Eseguire il programma  con n che varia  da 10000 a 100000 (con passo 10000) e osservare l’andamento dei risultati
+Attenzione:
+Fare attenzione, dopo aver effettuato il primo ordinamento, a non passare come argomento al secondo algoritmo l’array gia’ ordinato ma create ogni volta un IntArraylist da A. L’input deve essere uguale per tutti e tre gli algoritmi.
+
+Esercizio 5
+
+Esercizio semplice su ereditarieta' (Animali?)
+
+Esercizio 6
+Si implementi una classe astratta MetodoDiPagamento:
+
+Variabili d'istanza (accessibili alle sottoclassi): importo (double) e valuta (String)
+
+Costruttore con parametri per inizializzare le due variabili
+
+Metodo astratto:
+
+// ogni sottoclasse a definira' la propria logica
+
+public abstract void elaboraPagamento();
+
+Metodo concreto:
+
+// condiviso da tutti i metodi di pagamento deve essere implementato in MetodoDiPagamento
+
+public void stampaRicevuta()
+
+Stampa un messaggio "Ricevuta generata: operazione di " seguita dall'importo e dalla valuta e dalla stringa " registrata".
+
+Si implementi la classe CartaDiCredito, sottoclasse di MetodoDiPagamento, descritta da numeroCarta e nome del titolare. Il costruttore riceve i parametri per inizializzare le variabili e i valori di importo e valuta da passare al costruttore della superclasse.
+
+public CartaDiCredito(double importo, String valuta, String numeroCarta, String titolare)
+
+public void elaboraPagamento() estrarra' le ultime 4 cifre dalla carta e stampera' a video un messaggio che dice, per una carta che termina con 1234 di Mario Rossi:
+
+"Elaborazione pagamento con Carta di Credito (**** 1234 di Mario Rossi ..."
+
+Si implementi la classe PayPal, sottoclasse di MetodoDiPagamento, descritta dall'email. Il costruttore riceve il parametri per inizializzare la variabili e i valori di importo e valuta da passare al costruttore della superclasse.
+
+public PayPal(double importo, String valuta, String emailAccount)
+
+public void elaboraPagamento() stampera' a video un messaggio che dice, ad esempio:
+
+"Reindirizzamento a PayPal e addebito sull'account: mario.rossi@gmail.com ..."
+
+Si implementi la classe Bonifico, sottoclasse di MetodoDiPagamento, descritta da iban (String) e causale (String). Il costruttore riceve i parametri per inizializzare le variabili e i valori di importo e valuta da passare al costruttore della superclasse.
+
+public CartaDiCredito(double importo, String valuta, String numeroCarta, String titolare)
+
+public void elaboraPagamento() stampera' a video un messaggio che dice:
+
+"Disposizione bonifico SEPA verso IBAN: " seguita dall'iban
+
+"Causale: " seguito dalla causale seguito da "(Accredito previsto in 1-2 giorni lavorativi)..."
+
+Esercizio 
+
+creare un tester
+
+Esercizio 7
+Estendere l'ambientazione RPG aggiungendo una classe Equipaggiamento per rappresentare armi o difese trovabili a terra.
+
+Classe Equipaggiamento(Spada o Scudo)
+Variabili d'istanza(private):
+
+nome (String): es. "Spada d'Acciaio", "Scudo di Legno"
+tipo (String): "ARMA" oppure "SCUDO" (in alternativa si può usare un boolean isArma)
+bonus (int): punti aggiunti all'attacco (se arma) o alla difesa (se scudo).
+Costruttore
+
+Metodi d'accesso: getNome(), getTipo(), getBonus(), toString().
+
+Aggiornamento su Personaggio aggiungendo:
+
+il metodo equipaggia(Equipaggiamento e) che somma e.getBonus() alla variabile attacco o difesa
+
+e le coordinate riga, colonna per sapere dove si trova nella mappa.
+
+ESERCIZIO 8 
+
+tester per il dungeon
